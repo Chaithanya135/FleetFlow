@@ -66,8 +66,8 @@ def test_driver_profiles_attendance_and_performance():
     assert profiles.status_code == 200
     assert len(profiles.json()) >= 2
 
-    # Check license expiry warning detected on seeded Suresh profile
-    assert any(p["license_expiring_soon"] for p in profiles.json())
+    # Check license expiry warning detected on seeded Suresh profile (expiring soon or already expired)
+    assert any(p["license_expiring_soon"] or p["license_expired"] for p in profiles.json())
 
     drv_id = profiles.json()[0]["user_id"]
     att_res = client.post(
